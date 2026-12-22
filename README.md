@@ -1,4 +1,7 @@
-﻿# Série "O Segredo…": jogos educativos de História
+# Série "O Segredo…": jogos educativos de História
+
+> ### 🎮 Faço jogos sob encomenda
+> Entre em contato: **(28) 99920-2418**
 
 **Entrar:** <https://garturovarela.github.io/serie-o-segredo/>
 
