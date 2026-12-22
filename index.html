@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Série O Segredo — Jogos de História"><meta property="og:image" content="https://garturovarela.github.io/serie-o-segredo/preview.png">
+<title>Série O Segredo — Jogos de História</title>
+<style>
+:root{--bg:#14110f;--card:#241d16;--ink:#f3ead8;--mute:#b8a98e;--ouro:#e3b95a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif;min-height:100vh;
+  background:radial-gradient(1200px 500px at 50% -120px,#3a2a1a 0,transparent 70%),var(--bg)}
+a{color:inherit}
+.tela{position:absolute;top:14px;right:14px;z-index:10;background:#000a;color:var(--ink);border:1px solid #e3b95a66;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+.tela:hover{border-color:var(--ouro)}
+header{text-align:center;padding:48px 18px 8px}
+.selo{display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--ouro);border:1px solid #e3b95a66;border-radius:99px;padding:5px 14px}
+h1{margin:14px 0 6px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,6vw,54px);letter-spacing:.02em;text-shadow:0 3px 0 #0008}
+header p{max-width:620px;margin:0 auto;color:var(--mute);font-size:17px;line-height:1.5}
+.resumo{margin-top:14px;font-size:14px;color:var(--ouro)}
+
+/* linha do tempo */
+.tempo{max-width:1120px;margin:30px auto 0;padding:0 22px}
+.tempo ol{list-style:none;margin:0;padding:22px 0 0;display:flex;justify-content:space-between;position:relative}
+.tempo ol::before{content:"";position:absolute;left:4%;right:4%;top:33px;height:3px;background:linear-gradient(90deg,#e3b95a22,#e3b95a99,#e3b95a22);border-radius:3px}
+.tempo li{flex:1;text-align:center;position:relative}
+.tempo a{text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:7px}
+.ponto{width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--c);position:relative;z-index:1;transition:transform .15s,background .15s}
+.tempo a:hover .ponto,.tempo a:focus-visible .ponto{transform:scale(1.3);background:var(--c)}
+.tempo .feito .ponto{background:var(--c)}
+.tempo .feito .ponto::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:900;color:#1b1208}
+.tempo b{font-size:13px;color:var(--ink)}
+.tempo small{font-size:11.5px;color:var(--mute);display:block;max-width:120px;line-height:1.25}
+@media(max-width:700px){.tempo ol{overflow-x:auto;gap:14px;justify-content:flex-start;padding-bottom:10px}.tempo li{flex:0 0 108px}.tempo ol::before{display:none}}
+
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1120px;margin:30px auto 0;padding:0 22px 40px}
+@media(max-width:900px){main{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){main{grid-template-columns:1fr}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid #3b2f23;border-radius:10px;overflow:hidden;
+  box-shadow:0 10px 24px #0007;transition:transform .18s,border-color .18s,box-shadow .18s;scroll-margin-top:20px}
+.card:hover,.card:focus-within{transform:translateY(-6px);border-color:var(--c);box-shadow:0 16px 30px #000a,0 0 0 1px var(--c)}
+.img{position:relative;aspect-ratio:5/3;overflow:hidden;background:#000}
+.img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .img img{transform:scale(1.06)}
+.img::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#241d16)}
+.ano{position:absolute;z-index:2;left:12px;bottom:10px;background:var(--c);color:#1b1208;font-weight:800;font-size:13px;padding:4px 10px;border-radius:4px;letter-spacing:.03em}
+.num{position:absolute;z-index:2;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:#000a;color:var(--c);display:grid;place-items:center;font-weight:800;font-size:14px;border:1px solid var(--c)}
+.concl{position:absolute;z-index:2;right:10px;bottom:10px;background:#1f6b35;color:#e8ffe9;font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px;display:none}
+.card.feito .concl{display:block}
+.corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.corpo h2{margin:0;font-family:Georgia,serif;font-size:20px;line-height:1.2}
+.lugar{color:var(--c);font-size:13px;font-weight:700;letter-spacing:.04em}
+.corpo p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.prog{margin-top:4px}
+.prog small{color:var(--mute);font-size:12.5px}
+.barra{height:6px;background:#0006;border-radius:6px;overflow:hidden;margin-top:5px}
+.barra i{display:block;height:100%;width:0;background:var(--c);border-radius:6px;transition:width .6s}
+.acoes{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jogar{color:var(--c);font-weight:800;font-size:15px;text-decoration:none}
+.jogar::before{content:"";position:absolute;inset:0;z-index:1}
+.jogar::after{content:" →"}
+.plano{position:relative;z-index:2;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid #e3b95a55;border-radius:6px;padding:5px 10px;background:#0004}
+.plano:hover{border-color:var(--c);color:var(--c)}
+
+/* sobre */
+.sobre{max-width:1120px;margin:10px auto 0;padding:0 22px 40px}
+.sobre h2{font-family:Georgia,serif;font-size:28px;margin:0 0 16px;text-align:center}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.bloco{background:#1c1610;border:1px solid #3b2f23;border-radius:10px;padding:16px 18px}
+.bloco h3{margin:0 0 8px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro)}
+.bloco p,.bloco li{margin:0 0 8px;color:var(--mute);font-size:14.5px;line-height:1.5}
+.bloco ul{margin:0;padding-left:18px}
+.bloco a{color:var(--ouro)}
+.citar{grid-column:1/-1;order:9}
+.cita{font-size:13.5px;border-left:3px solid var(--ouro);padding-left:10px;overflow-wrap:anywhere}
+.passaporte{max-width:1120px;margin:0 auto;padding:0 22px 44px;text-align:center}
+.passaporte h2{font-family:Georgia,serif;font-size:28px;margin:0 0 4px}
+.passaporte .sub{color:var(--mute);margin:0 0 18px}
+#carimbos{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+#carimbos li{width:128px;height:128px;border-radius:50%;border:3px dashed #5a4a38;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px;color:#7d6e59;font-size:12px;line-height:1.25}
+#carimbos li b{font-size:13px}
+#carimbos li.feito{border:4px double var(--c);color:var(--c);transform:rotate(-7deg);background:#0004}
+.cert-form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-size:14px}
+.cert-form input{background:#1b1612;border:2px solid #3b2f23;color:var(--ink);border-radius:8px;padding:8px 12px;font-size:15px;width:min(280px,100%)}
+.cert-form button{background:var(--ouro);color:#1b1208;border:0;border-radius:8px;padding:10px 16px;font-weight:800;cursor:pointer}
+.cert-form button:disabled{opacity:.4;cursor:not-allowed}
+.cert-form p,.cert-form small{width:100%;margin:0;color:var(--mute)}
+#certificado{display:none}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff;min-height:0;margin:0}
+  body>*:not(#certificado){display:none!important}
+  #certificado{display:flex;box-sizing:border-box;height:194mm;margin:5mm;overflow:hidden;border:10px double #7a4a1c;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2a1a0a;font-family:Georgia,serif;padding:14mm}
+  #certificado h2{font-size:34pt;margin:0 0 6mm;letter-spacing:.06em}
+  #certificado p{font-size:15pt;margin:0 0 5mm;max-width:220mm;line-height:1.5}
+  #certificado .quem{font-size:28pt;border-bottom:1px solid #7a4a1c;padding:0 14mm;min-width:140mm}
+}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 18px 36px;line-height:1.6}
+</style>
+</head>
+<body>
+<button class="tela" id="tela" type="button">⛶ Tela cheia</button>
+<header>
+  <span class="selo">Série de jogos educativos</span>
+  <h1>O Segredo…</h1>
+  <p>Viaje por seis lugares e épocas, examine as fontes históricas e descubra como as pessoas viviam. Escolha uma aventura.</p>
+  <div class="resumo" id="resumo"></div>
+</header>
+
+<nav class="tempo" aria-label="Linha do tempo da série"><ol id="tempo"></ol></nav>
+<main id="lista"></main>
+
+<section class="passaporte" id="passaporte">
+  <h2>Passaporte da série</h2>
+  <p class="sub">Cada missão concluída ganha um carimbo. Com os 6, você libera o certificado.</p>
+  <ul id="carimbos"></ul>
+  <div class="cert-form">
+    <label for="nome">Seu nome no certificado</label>
+    <input id="nome" type="text" maxlength="60" autocomplete="off">
+    <button id="imprimir" type="button" disabled>🎓 Imprimir certificado</button>
+    <p id="falta"></p>
+    <small>O nome não é salvo nem enviado. O certificado se baseia no progresso guardado neste navegador.</small>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <h2>Sobre a série</h2>
+  <div class="grade">
+    <div class="bloco"><h3>O que é</h3>
+      <p>Jogos de exploração em pixel art para aprender História com fontes. Em cada um, o jogador anda pelo lugar, examina objetos e conversa com pessoas, procura 6 ou 7 fontes históricas, faz atividades e responde à pergunta da missão.</p></div>
+    <div class="bloco"><h3>Para quem</h3>
+      <p>Pensados para o Ensino Fundamental (Vila Rica para o 5º ano; os outros para o 6º), para jogar sozinho ou em grupo. Os planos de aula trazem objetivos, roteiro e avaliação.</p></div>
+    <div class="bloco"><h3>Como usar</h3>
+      <ul><li>Funciona em computador, tablet e celular.</li><li>Sem instalação e sem cadastro. Cada jogo também pode ser baixado e usado sem internet.</li><li>O progresso fica salvo no navegador. Nenhum dado pessoal é coletado.</li></ul></div>
+    <div class="bloco"><h3>Licença</h3>
+      <p>Creative Commons Atribuição-NãoComercial 4.0 (CC BY-NC 4.0): pode usar, copiar e adaptar, inclusive em escolas, citando o autor e sem fins comerciais. Fotos de terceiros mantêm as licenças originais.</p></div>
+    <div class="bloco citar"><h3>Como citar</h3><div id="citar"></div></div>
+    <div class="bloco"><h3>Créditos</h3>
+      <p>Concepção, roteiro e direção: Arturo Varela, estudante da UEMG, Unidade Ubá. Programação feita com o auxílio de inteligência artificial. Personagens comuns são fictícios; os fatos se baseiam em fontes e estudos históricos.</p></div>
+  </div>
+</section>
+<div id="certificado" aria-hidden="true"></div>
+<footer>Jogos criados por Arturo Varela · UEMG, Unidade Ubá</footer>
+
+<script>
+const JOGOS=[
+ {t:"O Segredo do Povoado de Barro",v:"1.0",doi:"25539707",ano:"c. 6500 a.C.",curto:"Povoado de Barro",l:"Çatalhöyük · Neolítico",d:"Plantar e criar animais: como a agricultura mudou a vida numa das primeiras cidades.",a:"jogos/povoado-de-barro.html",i:"povoado-de-barro.png",c:"#d89a62",k:"segredo_catal_v1",f:["graos","ovelha","panela","tijolo","obsidiana","bucranio","avo"],p:"povoado-de-barro.pdf"},
+ {t:"O Segredo do Egito",v:"1.0",doi:"25539286",ano:"c. 1150 a.C.",curto:"Deir el-Medina",l:"Deir el-Medina · Egito Antigo",d:"Visite a aldeia dos artesãos que construíam os túmulos dos faraós.",a:"jogos/egito.html",i:"egito.png",c:"#e8c04a",k:"segredo_egito_v1",f:["cinzel","ostraco","racoes","capela","escriba","moradora","aguadeiro"],p:"egito.pdf"},
+ {t:"O Segredo da Ágora",v:"1.1",doi:"25341802",ano:"432 a.C.",curto:"Atenas",l:"Atenas · Grécia Antiga",d:"Quem podia participar da democracia ateniense? Descubra pelas fontes.",a:"jogos/agora.html",i:"agora.png",c:"#6aa7e0",k:"segredo_agora_v1",f:["ostraco","clepsidra","pesos","pericles","meteco","escravizado","aspasia"],p:"agora.pdf"},
+ {t:"O Segredo do Feudo",v:"1.0",doi:"25539482",ano:"c. 1100",curto:"Senhorio francês",l:"Norte da França · Idade Média",d:"Feudalismo no senhorio: quem devia o quê a quem?",a:"jogos/feudo.html",i:"feudo.png",c:"#a98be0",k:"segredo_feudo_v1",f:["cavaleiro","manuscrito","rolo","moleiro","lavrador","serva","dama"],p:"feudo.pdf"},
+ {t:"O Segredo de Machu Picchu",v:"1.0",doi:"25539300",ano:"c. 1500",curto:"Machu Picchu",l:"Andes · Império Inca",d:"A vida na cidadela inca: terraços, trabalho e rituais.",a:"jogos/machu-picchu.html",i:"machu-picchu.png",c:"#74c06e",k:"segredo_machu_v1",f:["terraco","pedra","fonte","intihuatana","contador","moradora","mitayo"],p:"machu-picchu.pdf"},
+ {t:"O Segredo da Casa de Vila Rica",v:"1.1.1",doi:"24769648",ano:"1789",curto:"Vila Rica",l:"Minas Gerais · Brasil Colônia",d:"A Inconfidência Mineira vista pelas fontes históricas.",a:"jogos/vila-rica.html",i:"vila-rica.png",c:"#e0a64a",k:"segredo_vila_rica_v11",f:["soldado","balanca","bau","carta","bilhete","benedito"],p:"vila-rica.pdf"}
+];
+
+// lê o progresso salvo por cada jogo (se houver)
+function progresso(j){
+  try{
+    const s=JSON.parse(localStorage.getItem(j.k)||"null");
+    if(!s) return {n:0,feito:false};
+    const achadas=new Set(s.found||[]);
+    return {n:j.f.filter(x=>achadas.has(x)).length,feito:!!s.missionDone};
+  }catch(e){return {n:0,feito:false};}
+}
+
+if(location.hostname.endsWith("github.io")){
+  const R={"povoado-de-barro": "povoado-de-barro", "egito": "segredo-do-egito", "agora": "segredo-da-agora", "feudo": "segredo-feudo", "machu-picchu": "segredo-machu-picchu", "vila-rica": "segredo-vila-rica"};
+  JOGOS.forEach(j=>{j.a="/"+R[j.a.slice(6,-5)]+"/";});
+}
+const P=JOGOS.map(progresso);
+document.getElementById("lista").innerHTML=JOGOS.map((j,n)=>{
+  const p=P[n],pct=Math.round(100*p.n/j.f.length);
+  return `<article class="card${p.feito?" feito":""}" id="jogo${n+1}" style="--c:${j.c}">
+   <div class="img"><img src="${j.i}" alt="Cena de abertura de ${j.t}" loading="lazy"><span class="num">${n+1}</span><span class="concl">✓ Missão concluída</span><span class="ano">${j.ano}</span></div>
+   <div class="corpo"><span class="lugar">${j.l}</span><h2>${j.t}</h2><p>${j.d}</p>
+    <div class="prog"><small>${p.n===0&&!p.feito?"Ainda não jogado":p.n+" de "+j.f.length+" fontes encontradas"}</small><div class="barra"><i style="width:${pct}%"></i></div></div>
+    <div class="acoes"><a class="jogar" href="${j.a}">${p.n>0&&!p.feito?"Continuar":p.feito?"Jogar de novo":"Jogar"}</a>${j.p?`<a class="plano" href="${j.p}" target="_blank" rel="noopener">📄 Plano (PDF)</a>`:""}</div></div>
+  </article>`}).join("");
+
+document.getElementById("tempo").innerHTML=JOGOS.map((j,n)=>
+ `<li class="${P[n].feito?"feito":""}" style="--c:${j.c}"><a href="#jogo${n+1}"><span class="ponto"></span><b>${j.ano}</b><small>${j.curto}</small></a></li>`).join("");
+
+const feitos=P.filter(p=>p.feito).length, fontes=P.reduce((a,p)=>a+p.n,0), total=JOGOS.reduce((a,j)=>a+j.f.length,0);
+document.getElementById("resumo").textContent=fontes>0||feitos>0?`Seu progresso: ${feitos} de ${JOGOS.length} missões concluídas · ${fontes} de ${total} fontes encontradas`:"";
+
+document.getElementById("citar").innerHTML=JOGOS.map(j=>
+ ` <p class="cita">VARELA, Arturo. <em>${j.t}</em>. Versão ${j.v}. 2026. Jogo educativo. DOI: <a href="https://doi.org/10.5281/zenodo.${j.doi}">10.5281/zenodo.${j.doi}</a>.</p>`).join("");
+
+// passaporte e certificado
+const concluidos=P.filter(p=>p.feito).length;
+document.getElementById("carimbos").innerHTML=JOGOS.map((j,n)=>
+ `<li class="${P[n].feito?"feito":""}" style="--c:${j.c}"><b>${j.curto}</b><span>${j.ano}</span><span>${P[n].feito?"✓ concluído":"a visitar"}</span></li>`).join("");
+const btCert=document.getElementById("imprimir");
+btCert.disabled=concluidos<JOGOS.length;
+document.getElementById("falta").textContent=concluidos<JOGOS.length?`Faltam ${JOGOS.length-concluidos} de ${JOGOS.length} missões.`:"Parabéns! Você concluiu a série.";
+function montarCertificado(){
+  const nome=document.getElementById("nome").value.trim();
+  const c=document.getElementById("certificado");
+  c.innerHTML=`<h2>CERTIFICADO</h2><p>Certificamos que</p><p class="quem"></p><p>concluiu as seis missões da série de jogos educativos de História <em>O Segredo…</em>, investigando fontes sobre ${JOGOS.map(j=>j.curto).join(", ")}.</p><p>${new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}</p><p>Série criada por Arturo Varela · UEMG, Unidade Ubá</p>`;
+  c.querySelector(".quem").textContent=nome||"\u00a0";
+}
+btCert.onclick=()=>{montarCertificado();window.print();};
+
+// tela cheia
+const bt=document.getElementById("tela");
+if(!document.documentElement.requestFullscreen){bt.style.display="none";}
+bt.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.addEventListener("fullscreenchange",()=>bt.textContent=document.fullscreenElement?"⛶ Sair da tela cheia":"⛶ Tela cheia");
+</script>
+</body>
+</html>
